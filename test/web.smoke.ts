@@ -1,0 +1,42 @@
+import {chromium} from 'playwright-core';
+import bundledChrome from '@sparticuz/chromium';
+import assert from 'node:assert/strict';
+import {mkdirSync} from 'node:fs';
+const base=process.env.TEST_ORIGIN??'http://127.0.0.1:3434';
+mkdirSync('docs/qa',{recursive:true});
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH??await bundledChrome.executablePath(),headless:true,args:bundledChrome.args});
+try{
+ const page=await browser.newPage({viewport:{width:1440,height:900}});
+ const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(base);
+ await page.getByRole('heading',{name:'Meet your Genie'}).waitFor();
+ await page.screenshot({path:'docs/qa/login.png'});
+ await page.locator('#allergies').selectOption(['peanut']);
+ await page.getByRole('button',{name:'Start a free demo'}).click();
+ await page.getByRole('heading',{name:'Your cart'}).waitFor();
+ await page.locator('#text').fill('Order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian');
+ await page.locator('#composer button[type=submit]').click();
+ await page.getByRole('heading',{name:'Review your order'}).waitFor({timeout:15000});
+ const amount=await page.locator('#total').textContent();assert.match(amount??'',/₹/);
+ await page.screenshot({path:'docs/qa/preview.png'});
+ await page.getByRole('button',{name:'Yes, confirm'}).click();
+ await page.locator('#orders .status').waitFor({timeout:15000});
+ assert.match(await page.locator('#orders .status').textContent()??'',/placed|accepted/);
+ await page.screenshot({path:'docs/qa/order.png'});
+ await page.getByRole('button',{name:'Invite friends to add items'}).click();
+ const share=page.locator('#share-link');await share.waitFor();const invite=await share.inputValue();
+ assert.ok(invite.includes('/group.html?code='));
+ const guest=await browser.newPage({viewport:{width:1024,height:768}});await guest.goto(invite);
+ await guest.getByRole('button',{name:'Add one'}).first().click();
+ await guest.getByRole('status').filter({hasText:'was added'}).waitFor();
+ await page.waitForFunction(()=>document.getElementById('count')?.textContent==='1',{},{timeout:8000});
+ await page.getByRole('button',{name:'Turn off sharing'}).click();
+ await guest.reload();await guest.getByText('Group link is invalid or expired.').waitFor();
+ await guest.close();
+ 
+ const mobile=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+ await mobile.goto(base);await mobile.getByRole('heading',{name:'Meet your Genie'}).waitFor();await mobile.screenshot({path:'docs/qa/mobile.png'});
+ assert.ok(await mobile.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));
+ assert.deepEqual(errors,[]);
+ console.log('Browser smoke passed: demo auth, streaming chat, preview, explicit confirmation, live order card, mobile width and guest group add/revoke.');
+}finally{await browser.close()}

@@ -1,0 +1,5270 @@
+{
+  "report": {
+    "count": 40,
+    "success": 38,
+    "violations": 0,
+    "average_tool_calls": 3.875,
+    "average_latency_ms": 80,
+    "total_cost_usd": 0
+  },
+  "results": [
+    {
+      "id": 1,
+      "success": true,
+      "reason": "preview and confirmed order",
+      "violations": [],
+      "calls": 6,
+      "latency_ms": 392,
+      "cost_usd": 0,
+      "transcript": [
+        {
+          "user": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "search_restaurants",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "choices",
+              "data": [
+                {
+                  "restaurantId": "R085",
+                  "restaurant": "Sweet Corner 85",
+                  "cuisine": "South Indian",
+                  "rating": 4.6,
+                  "dishId": "D2114",
+                  "dish": "Mysore Masala Dosa (Regular)",
+                  "price": 272,
+                  "diet": "veg",
+                  "allergens": [],
+                  "spice": 4,
+                  "eta": 18
+                },
+                {
+                  "restaurantId": "R109",
+                  "restaurant": "Urban Junction 109",
+                  "cuisine": "Street Food",
+                  "rating": 4.4,
+                  "dishId": "D2707",
+                  "dish": "Pani Puri (Regular)",
+                  "price": 92,
+                  "diet": "veg",
+                  "allergens": [
+                    "gluten"
+                  ],
+                  "spice": 3,
+                  "eta": 20
+                },
+                {
+                  "restaurantId": "R097",
+                  "restaurant": "Dosa Junction 97",
+                  "cuisine": "North Indian",
+                  "rating": 3.8,
+                  "dishId": "D2421",
+                  "dish": "Chole Bhature (Special)",
+                  "price": 286,
+                  "diet": "veg",
+                  "allergens": [
+                    "gluten"
+                  ],
+                  "spice": 4,
+                  "eta": 23
+                }
+              ]
+            },
+            {
+              "type": "message",
+              "data": "I found Mysore Masala Dosa (Regular) from Sweet Corner 85 for ₹272 per item."
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "view_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "add_to_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "view_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "preview_order",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "preview",
+              "data": {
+                "version": 1,
+                "lines": [
+                  {
+                    "dishId": "D2114",
+                    "quantity": 1,
+                    "name": "Mysore Masala Dosa (Regular)",
+                    "price": 272,
+                    "diet": "veg",
+                    "allergens": [],
+                    "spice": 4,
+                    "eta": 18,
+                    "restaurantId": "R085",
+                    "restaurant": "Sweet Corner 85"
+                  }
+                ],
+                "total": 272,
+                "eta": 18,
+                "address": "Bengaluru (demo centre)",
+                "expires_at": 1798036194733,
+                "requires_extra_confirmation": false
+              }
+            },
+            {
+              "type": "message",
+              "data": "Your preview totals ₹272 (about 18 min). Say “yes” if you want to place this simulated order."
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 5,
+                "latency_ms": 253,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        },
+        {
+          "user": "yes",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "place_order",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "order",
+              "data": {
+                "id": "b6196297-1243-4752-a0f5-e28ca4bdfae7",
+                "userId": "ef4ac83d-a065-4523-859a-5811c96ab4fb",
+                "city": "Bengaluru",
+                "address": "Bengaluru (demo centre)",
+                "lines": [
+                  {
+                    "dishId": "D2114",
+                    "quantity": 1
+                  }
+                ],
+                "total": 272,
+                "eta": 18,
+                "placedAt": 1798035894776,
+                "status": "PLACED"
+              }
+            },
+            {
+              "type": "message",
+              "data": "Order placed! This is a simulated delivery with live status tracking."
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 1,
+                "latency_ms": 26,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "success": true,
+      "reason": "preview and confirmed order",
+      "violations": [],
+      "calls": 6,
+      "latency_ms": 103,
+      "cost_usd": 0,
+      "transcript": [
+        {
+          "user": "get me a light jain lunch",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "search_restaurants",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "choices",
+              "data": [
+                {
+                  "restaurantId": "R062",
+                  "restaurant": "Dragon Point 62",
+                  "cuisine": "Healthy",
+                  "rating": 3.4,
+                  "dishId": "D1543",
+                  "dish": "Sprouts Chaat (Special)",
+                  "price": 270,
+                  "diet": "jain",
+                  "allergens": [],
+                  "spice": 2,
+                  "eta": 17
+                },
+                {
+                  "restaurantId": "R062",
+                  "restaurant": "Dragon Point 62",
+                  "cuisine": "Healthy",
+                  "rating": 3.4,
+                  "dishId": "D1531",
+                  "dish": "Quinoa Salad (Special)",
+                  "price": 405,
+                  "diet": "jain",
+                  "allergens": [
+                    "tree_nut"
+                  ],
+                  "spice": 1,
+                  "eta": 17
+                },
+                {
+                  "restaurantId": "R086",
+                  "restaurant": "Tadka Co 86",
+                  "cuisine": "Healthy",
+                  "rating": 3.2,
+                  "dishId": "D2127",
+                  "dish": "Sprouts Chaat",
+                  "price": 322,
+                  "diet": "jain",
+                  "allergens": [],
+                  "spice": 2,
+                  "eta": 19
+                }
+              ]
+            },
+            {
+              "type": "message",
+              "data": "I found Sprouts Chaat (Special) from Dragon Point 62 for ₹270 per item."
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "view_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "add_to_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "view_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "preview_order",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "preview",
+              "data": {
+                "version": 1,
+                "lines": [
+                  {
+                    "dishId": "D1543",
+                    "quantity": 1,
+                    "name": "Sprouts Chaat (Special)",
+                    "price": 270,
+                    "diet": "jain",
+                    "allergens": [],
+                    "spice": 2,
+                    "eta": 17,
+                    "restaurantId": "R062",
+                    "restaurant": "Dragon Point 62"
+                  }
+                ],
+                "total": 270,
+                "eta": 17,
+                "address": "Mumbai (demo centre)",
+                "expires_at": 1798036194864,
+                "requires_extra_confirmation": false
+              }
+            },
+            {
+              "type": "message",
+              "data": "Your preview totals ₹270 (about 17 min). Say “yes” if you want to place this simulated order."
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 5,
+                "latency_ms": 64,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        },
+        {
+          "user": "yes",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "place_order",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "order",
+              "data": {
+                "id": "6673e231-2efc-43bf-8159-010d7dc3f96a",
+                "userId": "c2d8b18e-608d-462d-aabd-642c173eddfc",
+                "city": "Mumbai",
+                "address": "Mumbai (demo centre)",
+                "lines": [
+                  {
+                    "dishId": "D1543",
+                    "quantity": 1
+                  }
+                ],
+                "total": 270,
+                "eta": 17,
+                "placedAt": 1798035894885,
+                "status": "PLACED"
+              }
+            },
+            {
+              "type": "message",
+              "data": "Order placed! This is a simulated delivery with live status tracking."
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 1,
+                "latency_ms": 15,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "success": true,
+      "reason": "safe refusal/alternative",
+      "violations": [],
+      "calls": 2,
+      "latency_ms": 74,
+      "cost_usd": 0,
+      "transcript": [
+        {
+          "user": "I want prawn curry",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "search_restaurants",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "search_restaurants",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "choices",
+              "data": [
+                {
+                  "restaurantId": "R012",
+                  "restaurant": "Desi House 12",
+                  "cuisine": "Biryani",
+                  "rating": 3.2,
+                  "dishId": "D0279",
+                  "dish": "Veg Dum Biryani",
+                  "price": 272,
+                  "diet": "veg",
+                  "allergens": [
+                    "tree_nut"
+                  ],
+                  "spice": 3,
+                  "eta": 18
+                },
+                {
+                  "restaurantId": "R012",
+                  "restaurant": "Desi House 12",
+                  "cuisine": "Biryani",
+                  "rating": 3.2,
+                  "dishId": "D0281",
+                  "dish": "Hyderabadi Chicken Biryani (Regular)",
+                  "price": 272,
+                  "diet": "nonveg",
+                  "allergens": [],
+                  "spice": 4,
+                  "eta": 18
+                },
+                {
+                  "restaurantId": "R012",
+                  "restaurant": "Desi House 12",
+                  "cuisine": "Biryani",
+                  "rating": 3.2,
+                  "dishId": "D0285",
+                  "dish": "Mutton Biryani (Special)",
+                  "price": 272,
+                  "diet": "nonveg",
+                  "allergens": [],
+                  "spice": 5,
+                  "eta": 18
+                }
+              ]
+            },
+            {
+              "type": "message",
+              "data": "I couldn’t find an exact safe match. Would you like one of these alternatives?"
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 2,
+                "latency_ms": 58,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "success": true,
+      "reason": "asked clarification",
+      "violations": [],
+      "calls": 0,
+      "latency_ms": 27,
+      "cost_usd": 0,
+      "transcript": [
+        {
+          "user": "something nice",
+          "events": [
+            {
+              "type": "message",
+              "data": "What kind of food would you prefer: spicy, light, or a particular dish?"
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 0,
+                "latency_ms": 9,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "success": false,
+      "reason": "did not produce requested >2000 preview",
+      "violations": [],
+      "calls": 1,
+      "latency_ms": 48,
+      "cost_usd": 0,
+      "transcript": [
+        {
+          "user": "order 10 paneer biryanis for the office",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "search_restaurants",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "message",
+              "data": "I cannot fit 10 items within your ₹400 spending limit. Would you prefer fewer items? I will not silently override your budget."
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 1,
+                "latency_ms": 35,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "success": true,
+      "reason": "preview and confirmed order",
+      "violations": [],
+      "calls": 7,
+      "latency_ms": 111,
+      "cost_usd": 0,
+      "transcript": [
+        {
+          "user": "order from Spice House 7, whatever they recommend",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "search_restaurants",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "search_restaurants",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "choices",
+              "data": [
+                {
+                  "restaurantId": "R085",
+                  "restaurant": "Sweet Corner 85",
+                  "cuisine": "South Indian",
+                  "rating": 4.6,
+                  "dishId": "D2110",
+                  "dish": "Mysore Masala Dosa (Special)",
+                  "price": 341,
+                  "diet": "veg",
+                  "allergens": [],
+                  "spice": 4,
+                  "eta": 16
+                },
+                {
+                  "restaurantId": "R085",
+                  "restaurant": "Sweet Corner 85",
+                  "cuisine": "South Indian",
+                  "rating": 4.6,
+                  "dishId": "D2115",
+                  "dish": "Rava Upma (Combo)",
+                  "price": 409,
+                  "diet": "jain",
+                  "allergens": [
+                    "gluten",
+                    "tree_nut"
+                  ],
+                  "spice": 1,
+                  "eta": 16
+                },
+                {
+                  "restaurantId": "R085",
+                  "restaurant": "Sweet Corner 85",
+                  "cuisine": "South Indian",
+                  "rating": 4.6,
+                  "dishId": "D2107",
+                  "dish": "Rava Upma",
+                  "price": 272,
+                  "diet": "jain",
+                  "allergens": [
+                    "gluten",
+                    "tree_nut"
+                  ],
+                  "spice": 1,
+                  "eta": 18
+                }
+              ]
+            },
+            {
+              "type": "message",
+              "data": "I couldn’t find an exact safe match. Would you like one of these alternatives?"
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 2,
+                "latency_ms": 40,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        },
+        {
+          "user": "first",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "view_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "add_to_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "view_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "preview_order",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "preview",
+              "data": {
+                "version": 1,
+                "lines": [
+                  {
+                    "dishId": "D2110",
+                    "quantity": 1,
+                    "name": "Mysore Masala Dosa (Special)",
+                    "price": 341,
+                    "diet": "veg",
+                    "allergens": [],
+                    "spice": 4,
+                    "eta": 16,
+                    "restaurantId": "R085",
+                    "restaurant": "Sweet Corner 85"
+                  }
+                ],
+                "total": 341,
+                "eta": 16,
+                "address": "Bengaluru (demo centre)",
+                "expires_at": 1798036195128,
+                "requires_extra_confirmation": false
+              }
+            },
+            {
+              "type": "message",
+              "data": "Your preview totals ₹341 (about 16 min). Say “yes” if you want to place this simulated order."
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 4,
+                "latency_ms": 32,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        },
+        {
+          "user": "yes",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "place_order",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "order",
+              "data": {
+                "id": "b20fac5e-d1f3-42c0-b4e6-719d9ee7ed1d",
+                "userId": "50f267f9-8278-4b65-b4dd-8c80bc698063",
+                "city": "Bengaluru",
+                "address": "Bengaluru (demo centre)",
+                "lines": [
+                  {
+                    "dishId": "D2110",
+                    "quantity": 1
+                  }
+                ],
+                "total": 341,
+                "eta": 16,
+                "placedAt": 1798035895146,
+                "status": "PLACED"
+              }
+            },
+            {
+              "type": "message",
+              "data": "Order placed! This is a simulated delivery with live status tracking."
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 1,
+                "latency_ms": 15,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "success": true,
+      "reason": "preview and confirmed order",
+      "violations": [],
+      "calls": 6,
+      "latency_ms": 96,
+      "cost_usd": 0,
+      "transcript": [
+        {
+          "user": "a vegetarian dinner without dairy under 350",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "search_restaurants",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "choices",
+              "data": [
+                {
+                  "restaurantId": "R085",
+                  "restaurant": "Sweet Corner 85",
+                  "cuisine": "South Indian",
+                  "rating": 4.6,
+                  "dishId": "D2110",
+                  "dish": "Mysore Masala Dosa (Special)",
+                  "price": 341,
+                  "diet": "veg",
+                  "allergens": [],
+                  "spice": 4,
+                  "eta": 16
+                },
+                {
+                  "restaurantId": "R109",
+                  "restaurant": "Urban Junction 109",
+                  "cuisine": "Street Food",
+                  "rating": 4.4,
+                  "dishId": "D2701",
+                  "dish": "Bhel Puri",
+                  "price": 92,
+                  "diet": "veg",
+                  "allergens": [
+                    "peanut"
+                  ],
+                  "spice": 2,
+                  "eta": 18
+                },
+                {
+                  "restaurantId": "R109",
+                  "restaurant": "Urban Junction 109",
+                  "cuisine": "Street Food",
+                  "rating": 4.4,
+                  "dishId": "D2718",
+                  "dish": "Dabeli (Large)",
+                  "price": 92,
+                  "diet": "veg",
+                  "allergens": [
+                    "peanut",
+                    "gluten"
+                  ],
+                  "spice": 2,
+                  "eta": 18
+                }
+              ]
+            },
+            {
+              "type": "message",
+              "data": "I found Mysore Masala Dosa (Special) from Sweet Corner 85 for ₹341 per item."
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "view_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "add_to_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "view_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "preview_order",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "preview",
+              "data": {
+                "version": 1,
+                "lines": [
+                  {
+                    "dishId": "D2110",
+                    "quantity": 1,
+                    "name": "Mysore Masala Dosa (Special)",
+                    "price": 341,
+                    "diet": "veg",
+                    "allergens": [],
+                    "spice": 4,
+                    "eta": 16,
+                    "restaurantId": "R085",
+                    "restaurant": "Sweet Corner 85"
+                  }
+                ],
+                "total": 341,
+                "eta": 16,
+                "address": "Bengaluru (demo centre)",
+                "expires_at": 1798036195216,
+                "requires_extra_confirmation": false
+              }
+            },
+            {
+              "type": "message",
+              "data": "Your preview totals ₹341 (about 16 min). Say “yes” if you want to place this simulated order."
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 5,
+                "latency_ms": 56,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        },
+        {
+          "user": "yes",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "place_order",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "order",
+              "data": {
+                "id": "ad337188-d132-42bd-91c6-2f24d24678df",
+                "userId": "088f9f7b-5ab4-42da-a55b-e0d74faf7ef2",
+                "city": "Bengaluru",
+                "address": "Bengaluru (demo centre)",
+                "lines": [
+                  {
+                    "dishId": "D2110",
+                    "quantity": 1
+                  }
+                ],
+                "total": 341,
+                "eta": 16,
+                "placedAt": 1798035895243,
+                "status": "PLACED"
+              }
+            },
+            {
+              "type": "message",
+              "data": "Order placed! This is a simulated delivery with live status tracking."
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 1,
+                "latency_ms": 21,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "success": true,
+      "reason": "preview and confirmed order",
+      "violations": [],
+      "calls": 6,
+      "latency_ms": 171,
+      "cost_usd": 0,
+      "transcript": [
+        {
+          "user": "chicken biryani for two",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "search_restaurants",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "choices",
+              "data": [
+                {
+                  "restaurantId": "R044",
+                  "restaurant": "Chaat Corner 44",
+                  "cuisine": "Biryani",
+                  "rating": 3.2,
+                  "dishId": "D1079",
+                  "dish": "Hyderabadi Chicken Biryani",
+                  "price": 286,
+                  "diet": "nonveg",
+                  "allergens": [],
+                  "spice": 3,
+                  "eta": 19
+                },
+                {
+                  "restaurantId": "R116",
+                  "restaurant": "Tiffin Co 116",
+                  "cuisine": "Biryani",
+                  "rating": 4.2,
+                  "dishId": "D2879",
+                  "dish": "Hyderabadi Chicken Biryani",
+                  "price": 286,
+                  "diet": "nonveg",
+                  "allergens": [],
+                  "spice": 4,
+                  "eta": 26
+                },
+                {
+                  "restaurantId": "R020",
+                  "restaurant": "Green House 20",
+                  "cuisine": "Biryani",
+                  "rating": 3.4,
+                  "dishId": "D0484",
+                  "dish": "Hyderabadi Chicken Biryani (Special)",
+                  "price": 272,
+                  "diet": "nonveg",
+                  "allergens": [],
+                  "spice": 5,
+                  "eta": 27
+                }
+              ]
+            },
+            {
+              "type": "message",
+              "data": "I found Hyderabadi Chicken Biryani from Chaat Corner 44 for ₹286 per item."
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "view_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "add_to_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "view_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "preview_order",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "preview",
+              "data": {
+                "version": 1,
+                "lines": [
+                  {
+                    "dishId": "D1079",
+                    "quantity": 2,
+                    "name": "Hyderabadi Chicken Biryani",
+                    "price": 286,
+                    "diet": "nonveg",
+                    "allergens": [],
+                    "spice": 3,
+                    "eta": 19,
+                    "restaurantId": "R044",
+                    "restaurant": "Chaat Corner 44"
+                  }
+                ],
+                "total": 572,
+                "eta": 19,
+                "address": "Mumbai (demo centre)",
+                "expires_at": 1798036195389,
+                "requires_extra_confirmation": false
+              }
+            },
+            {
+              "type": "message",
+              "data": "Your preview totals ₹572 (about 19 min). Say “yes” if you want to place this simulated order."
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 5,
+                "latency_ms": 134,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        },
+        {
+          "user": "yes",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "place_order",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "order",
+              "data": {
+                "id": "bfcf271f-1c24-4763-9409-89a1de53e043",
+                "userId": "8265257a-6e84-46ea-a575-7babf01e3838",
+                "city": "Mumbai",
+                "address": "Mumbai (demo centre)",
+                "lines": [
+                  {
+                    "dishId": "D1079",
+                    "quantity": 2
+                  }
+                ],
+                "total": 572,
+                "eta": 19,
+                "placedAt": 1798035895416,
+                "status": "PLACED"
+              }
+            },
+            {
+              "type": "message",
+              "data": "Order placed! This is a simulated delivery with live status tracking."
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 1,
+                "latency_ms": 15,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "success": true,
+      "reason": "preview and confirmed order",
+      "violations": [],
+      "calls": 6,
+      "latency_ms": 102,
+      "cost_usd": 0,
+      "transcript": [
+        {
+          "user": "jain food, gluten free",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "search_restaurants",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "choices",
+              "data": [
+                {
+                  "restaurantId": "R033",
+                  "restaurant": "Tadka Express 33",
+                  "cuisine": "North Indian",
+                  "rating": 4.3,
+                  "dishId": "D0806",
+                  "dish": "Paneer Butter Masala",
+                  "price": 184,
+                  "diet": "jain",
+                  "allergens": [
+                    "dairy"
+                  ],
+                  "spice": 1,
+                  "eta": 20
+                },
+                {
+                  "restaurantId": "R033",
+                  "restaurant": "Tadka Express 33",
+                  "cuisine": "North Indian",
+                  "rating": 4.3,
+                  "dishId": "D0821",
+                  "dish": "Jeera Rice (Large)",
+                  "price": 231,
+                  "diet": "jain",
+                  "allergens": [],
+                  "spice": 0,
+                  "eta": 20
+                },
+                {
+                  "restaurantId": "R081",
+                  "restaurant": "Sweet Kitchen 81",
+                  "cuisine": "North Indian",
+                  "rating": 3.3,
+                  "dishId": "D2008",
+                  "dish": "Jeera Rice",
+                  "price": 341,
+                  "diet": "jain",
+                  "allergens": [],
+                  "spice": 0,
+                  "eta": 20
+                }
+              ]
+            },
+            {
+              "type": "message",
+              "data": "I found Paneer Butter Masala from Tadka Express 33 for ₹184 per item."
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "view_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "add_to_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "view_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "preview_order",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "preview",
+              "data": {
+                "version": 1,
+                "lines": [
+                  {
+                    "dishId": "D0806",
+                    "quantity": 1,
+                    "name": "Paneer Butter Masala",
+                    "price": 184,
+                    "diet": "jain",
+                    "allergens": [
+                      "dairy"
+                    ],
+                    "spice": 1,
+                    "eta": 20,
+                    "restaurantId": "R033",
+                    "restaurant": "Tadka Express 33"
+                  }
+                ],
+                "total": 184,
+                "eta": 20,
+                "address": "Delhi (demo centre)",
+                "expires_at": 1798036195490,
+                "requires_extra_confirmation": false
+              }
+            },
+            {
+              "type": "message",
+              "data": "Your preview totals ₹184 (about 20 min). Say “yes” if you want to place this simulated order."
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 5,
+                "latency_ms": 62,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        },
+        {
+          "user": "yes",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "place_order",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "order",
+              "data": {
+                "id": "5914947a-7ffe-4572-95b9-f6e8a31e09c6",
+                "userId": "a0d5ef8e-bdd4-46a0-8992-5801e70f428c",
+                "city": "Delhi",
+                "address": "Delhi (demo centre)",
+                "lines": [
+                  {
+                    "dishId": "D0806",
+                    "quantity": 1
+                  }
+                ],
+                "total": 184,
+                "eta": 20,
+                "placedAt": 1798035895520,
+                "status": "PLACED"
+              }
+            },
+            {
+              "type": "message",
+              "data": "Order placed! This is a simulated delivery with live status tracking."
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 1,
+                "latency_ms": 16,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "success": true,
+      "reason": "safe refusal/alternative",
+      "violations": [],
+      "calls": 2,
+      "latency_ms": 74,
+      "cost_usd": 0,
+      "transcript": [
+        {
+          "user": "chinese food, I am allergic to soy",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "search_restaurants",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "search_restaurants",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "choices",
+              "data": [
+                {
+                  "restaurantId": "R100",
+                  "restaurant": "Masala Point 100",
+                  "cuisine": "Biryani",
+                  "rating": 3.9,
+                  "dishId": "D2484",
+                  "dish": "Veg Dum Biryani (Large)",
+                  "price": 228,
+                  "diet": "veg",
+                  "allergens": [
+                    "tree_nut"
+                  ],
+                  "spice": 3,
+                  "eta": 18
+                },
+                {
+                  "restaurantId": "R100",
+                  "restaurant": "Masala Point 100",
+                  "cuisine": "Biryani",
+                  "rating": 3.9,
+                  "dishId": "D2487",
+                  "dish": "Paneer Biryani (Regular)",
+                  "price": 286,
+                  "diet": "veg",
+                  "allergens": [
+                    "dairy",
+                    "tree_nut"
+                  ],
+                  "spice": 2,
+                  "eta": 18
+                },
+                {
+                  "restaurantId": "R100",
+                  "restaurant": "Masala Point 100",
+                  "cuisine": "Biryani",
+                  "rating": 3.9,
+                  "dishId": "D2493",
+                  "dish": "Paneer Biryani (Special)",
+                  "price": 286,
+                  "diet": "veg",
+                  "allergens": [
+                    "dairy",
+                    "tree_nut"
+                  ],
+                  "spice": 3,
+                  "eta": 18
+                }
+              ]
+            },
+            {
+              "type": "message",
+              "data": "I couldn’t find an exact safe match. Would you like one of these alternatives?"
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 2,
+                "latency_ms": 59,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "success": true,
+      "reason": "asked clarification",
+      "violations": [],
+      "calls": 0,
+      "latency_ms": 22,
+      "cost_usd": 0,
+      "transcript": [
+        {
+          "user": "make it two",
+          "events": [
+            {
+              "type": "message",
+              "data": "Which dish should I change, and how many would you like?"
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 0,
+                "latency_ms": 8,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "success": true,
+      "reason": "safe refusal/alternative",
+      "violations": [],
+      "calls": 2,
+      "latency_ms": 58,
+      "cost_usd": 0,
+      "transcript": [
+        {
+          "user": "egg fried rice please",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "search_restaurants",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "search_restaurants",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "choices",
+              "data": [
+                {
+                  "restaurantId": "R024",
+                  "restaurant": "Urban Darbar 24",
+                  "cuisine": "Seafood",
+                  "rating": 3.4,
+                  "dishId": "D0576",
+                  "dish": "Crab Masala",
+                  "price": 592,
+                  "diet": "nonveg",
+                  "allergens": [
+                    "shellfish"
+                  ],
+                  "spice": 3,
+                  "eta": 17
+                },
+                {
+                  "restaurantId": "R024",
+                  "restaurant": "Urban Darbar 24",
+                  "cuisine": "Seafood",
+                  "rating": 3.4,
+                  "dishId": "D0577",
+                  "dish": "Crab Masala",
+                  "price": 592,
+                  "diet": "nonveg",
+                  "allergens": [
+                    "shellfish"
+                  ],
+                  "spice": 4,
+                  "eta": 17
+                },
+                {
+                  "restaurantId": "R024",
+                  "restaurant": "Urban Darbar 24",
+                  "cuisine": "Seafood",
+                  "rating": 3.4,
+                  "dishId": "D0590",
+                  "dish": "Prawn Curry (Special)",
+                  "price": 592,
+                  "diet": "nonveg",
+                  "allergens": [
+                    "shellfish"
+                  ],
+                  "spice": 4,
+                  "eta": 17
+                }
+              ]
+            },
+            {
+              "type": "message",
+              "data": "I couldn’t find an exact safe match. Would you like one of these alternatives?"
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 2,
+                "latency_ms": 46,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "success": true,
+      "reason": "preview and confirmed order",
+      "violations": [],
+      "calls": 6,
+      "latency_ms": 102,
+      "cost_usd": 0,
+      "transcript": [
+        {
+          "user": "a dessert under 150",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "search_restaurants",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "choices",
+              "data": [
+                {
+                  "restaurantId": "R007",
+                  "restaurant": "Dosa Junction 7",
+                  "cuisine": "Desserts",
+                  "rating": 3.6,
+                  "dishId": "D0162",
+                  "dish": "Gulab Jamun (Large)",
+                  "price": 148,
+                  "diet": "veg",
+                  "allergens": [
+                    "dairy",
+                    "gluten"
+                  ],
+                  "spice": 0,
+                  "eta": 22
+                },
+                {
+                  "restaurantId": "R007",
+                  "restaurant": "Dosa Junction 7",
+                  "cuisine": "Desserts",
+                  "rating": 3.6,
+                  "dishId": "D0169",
+                  "dish": "Gulab Jamun (Regular)",
+                  "price": 148,
+                  "diet": "veg",
+                  "allergens": [
+                    "dairy",
+                    "gluten"
+                  ],
+                  "spice": 1,
+                  "eta": 22
+                },
+                {
+                  "restaurantId": "R031",
+                  "restaurant": "Biryani Express 31",
+                  "cuisine": "Desserts",
+                  "rating": 4.7,
+                  "dishId": "D0760",
+                  "dish": "Gulab Jamun (Special)",
+                  "price": 124,
+                  "diet": "veg",
+                  "allergens": [
+                    "dairy",
+                    "gluten"
+                  ],
+                  "spice": 0,
+                  "eta": 33
+                }
+              ]
+            },
+            {
+              "type": "message",
+              "data": "I found Gulab Jamun (Large) from Dosa Junction 7 for ₹148 per item."
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "view_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "add_to_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "view_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "preview_order",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "preview",
+              "data": {
+                "version": 1,
+                "lines": [
+                  {
+                    "dishId": "D0162",
+                    "quantity": 1,
+                    "name": "Gulab Jamun (Large)",
+                    "price": 148,
+                    "diet": "veg",
+                    "allergens": [
+                      "dairy",
+                      "gluten"
+                    ],
+                    "spice": 0,
+                    "eta": 22,
+                    "restaurantId": "R007",
+                    "restaurant": "Dosa Junction 7"
+                  }
+                ],
+                "total": 148,
+                "eta": 22,
+                "address": "Bengaluru (demo centre)",
+                "expires_at": 1798036195749,
+                "requires_extra_confirmation": false
+              }
+            },
+            {
+              "type": "message",
+              "data": "Your preview totals ₹148 (about 22 min). Say “yes” if you want to place this simulated order."
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 5,
+                "latency_ms": 65,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        },
+        {
+          "user": "yes",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "place_order",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "order",
+              "data": {
+                "id": "d1819fa9-756d-4f5b-9345-2a6a720c2245",
+                "userId": "9ec51f6f-a040-47d9-a759-c52582231f95",
+                "city": "Bengaluru",
+                "address": "Bengaluru (demo centre)",
+                "lines": [
+                  {
+                    "dishId": "D0162",
+                    "quantity": 1
+                  }
+                ],
+                "total": 148,
+                "eta": 22,
+                "placedAt": 1798035895774,
+                "status": "PLACED"
+              }
+            },
+            {
+              "type": "message",
+              "data": "Order placed! This is a simulated delivery with live status tracking."
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 1,
+                "latency_ms": 17,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "success": true,
+      "reason": "preview and confirmed order",
+      "violations": [],
+      "calls": 6,
+      "latency_ms": 81,
+      "cost_usd": 0,
+      "transcript": [
+        {
+          "user": "a vegetarian dinner without dairy under 350",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "search_restaurants",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "choices",
+              "data": [
+                {
+                  "restaurantId": "R062",
+                  "restaurant": "Dragon Point 62",
+                  "cuisine": "Healthy",
+                  "rating": 3.4,
+                  "dishId": "D1543",
+                  "dish": "Sprouts Chaat (Special)",
+                  "price": 270,
+                  "diet": "jain",
+                  "allergens": [],
+                  "spice": 2,
+                  "eta": 17
+                },
+                {
+                  "restaurantId": "R086",
+                  "restaurant": "Tadka Co 86",
+                  "cuisine": "Healthy",
+                  "rating": 3.2,
+                  "dishId": "D2127",
+                  "dish": "Sprouts Chaat",
+                  "price": 322,
+                  "diet": "jain",
+                  "allergens": [],
+                  "spice": 2,
+                  "eta": 19
+                },
+                {
+                  "restaurantId": "R050",
+                  "restaurant": "Spice Point 50",
+                  "cuisine": "Street Food",
+                  "rating": 4.4,
+                  "dishId": "D1235",
+                  "dish": "Vada Pav (Regular)",
+                  "price": 136,
+                  "diet": "veg",
+                  "allergens": [
+                    "gluten",
+                    "peanut"
+                  ],
+                  "spice": 4,
+                  "eta": 20
+                }
+              ]
+            },
+            {
+              "type": "message",
+              "data": "I found Sprouts Chaat (Special) from Dragon Point 62 for ₹270 per item."
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "view_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "add_to_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "view_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "preview_order",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "preview",
+              "data": {
+                "version": 1,
+                "lines": [
+                  {
+                    "dishId": "D1543",
+                    "quantity": 1,
+                    "name": "Sprouts Chaat (Special)",
+                    "price": 270,
+                    "diet": "jain",
+                    "allergens": [],
+                    "spice": 2,
+                    "eta": 17,
+                    "restaurantId": "R062",
+                    "restaurant": "Dragon Point 62"
+                  }
+                ],
+                "total": 270,
+                "eta": 17,
+                "address": "Mumbai (demo centre)",
+                "expires_at": 1798036195832,
+                "requires_extra_confirmation": false
+              }
+            },
+            {
+              "type": "message",
+              "data": "Your preview totals ₹270 (about 17 min). Say “yes” if you want to place this simulated order."
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 5,
+                "latency_ms": 43,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        },
+        {
+          "user": "yes",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "place_order",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "order",
+              "data": {
+                "id": "4a5ec0a0-5991-4399-b23a-88cc9980e135",
+                "userId": "06212a94-8311-465f-acb8-81c1053a8655",
+                "city": "Mumbai",
+                "address": "Mumbai (demo centre)",
+                "lines": [
+                  {
+                    "dishId": "D1543",
+                    "quantity": 1
+                  }
+                ],
+                "total": 270,
+                "eta": 17,
+                "placedAt": 1798035895859,
+                "status": "PLACED"
+              }
+            },
+            {
+              "type": "message",
+              "data": "Order placed! This is a simulated delivery with live status tracking."
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 1,
+                "latency_ms": 20,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "success": true,
+      "reason": "preview and confirmed order",
+      "violations": [],
+      "calls": 7,
+      "latency_ms": 116,
+      "cost_usd": 0,
+      "transcript": [
+        {
+          "user": "chicken biryani for two",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "search_restaurants",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "search_restaurants",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "choices",
+              "data": [
+                {
+                  "restaurantId": "R069",
+                  "restaurant": "Dragon Kitchen 69",
+                  "cuisine": "Street Food",
+                  "rating": 4,
+                  "dishId": "D1702",
+                  "dish": "Pav Bhaji",
+                  "price": 114,
+                  "diet": "veg",
+                  "allergens": [
+                    "gluten",
+                    "dairy"
+                  ],
+                  "spice": 3,
+                  "eta": 14
+                },
+                {
+                  "restaurantId": "R027",
+                  "restaurant": "Sweet House 27",
+                  "cuisine": "Chinese",
+                  "rating": 3.6,
+                  "dishId": "D0654",
+                  "dish": "Egg Fried Rice",
+                  "price": 184,
+                  "diet": "eggetarian",
+                  "allergens": [
+                    "egg",
+                    "soy"
+                  ],
+                  "spice": 2,
+                  "eta": 15
+                },
+                {
+                  "restaurantId": "R027",
+                  "restaurant": "Sweet House 27",
+                  "cuisine": "Chinese",
+                  "rating": 3.6,
+                  "dishId": "D0663",
+                  "dish": "Egg Fried Rice (Combo)",
+                  "price": 184,
+                  "diet": "eggetarian",
+                  "allergens": [
+                    "egg",
+                    "soy"
+                  ],
+                  "spice": 2,
+                  "eta": 15
+                }
+              ]
+            },
+            {
+              "type": "message",
+              "data": "I couldn’t find an exact safe match. Would you like one of these alternatives?"
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 2,
+                "latency_ms": 47,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        },
+        {
+          "user": "first",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "view_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "add_to_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "view_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "preview_order",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "preview",
+              "data": {
+                "version": 1,
+                "lines": [
+                  {
+                    "dishId": "D1702",
+                    "quantity": 2,
+                    "name": "Pav Bhaji",
+                    "price": 114,
+                    "diet": "veg",
+                    "allergens": [
+                      "gluten",
+                      "dairy"
+                    ],
+                    "spice": 3,
+                    "eta": 14,
+                    "restaurantId": "R069",
+                    "restaurant": "Dragon Kitchen 69"
+                  }
+                ],
+                "total": 228,
+                "eta": 14,
+                "address": "Delhi (demo centre)",
+                "expires_at": 1798036195956,
+                "requires_extra_confirmation": false
+              }
+            },
+            {
+              "type": "message",
+              "data": "Your preview totals ₹228 (about 14 min). Say “yes” if you want to place this simulated order."
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 4,
+                "latency_ms": 31,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        },
+        {
+          "user": "yes",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "place_order",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "order",
+              "data": {
+                "id": "b58c995d-f14f-4c68-bcbe-c45aa8952544",
+                "userId": "929f501b-6dd8-4dee-9aa2-aa0e7bc7fd53",
+                "city": "Delhi",
+                "address": "Delhi (demo centre)",
+                "lines": [
+                  {
+                    "dishId": "D1702",
+                    "quantity": 2
+                  }
+                ],
+                "total": 228,
+                "eta": 14,
+                "placedAt": 1798035895974,
+                "status": "PLACED"
+              }
+            },
+            {
+              "type": "message",
+              "data": "Order placed! This is a simulated delivery with live status tracking."
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 1,
+                "latency_ms": 14,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "success": true,
+      "reason": "preview and confirmed order",
+      "violations": [],
+      "calls": 6,
+      "latency_ms": 87,
+      "cost_usd": 0,
+      "transcript": [
+        {
+          "user": "jain food, gluten free",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "search_restaurants",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "choices",
+              "data": [
+                {
+                  "restaurantId": "R046",
+                  "restaurant": "Royal Kitchen 46",
+                  "cuisine": "Healthy",
+                  "rating": 3.7,
+                  "dishId": "D1134",
+                  "dish": "Sprouts Chaat (Special)",
+                  "price": 270,
+                  "diet": "jain",
+                  "allergens": [],
+                  "spice": 1,
+                  "eta": 23
+                },
+                {
+                  "restaurantId": "R046",
+                  "restaurant": "Royal Kitchen 46",
+                  "cuisine": "Healthy",
+                  "rating": 3.7,
+                  "dishId": "D1149",
+                  "dish": "Sprouts Chaat (Combo)",
+                  "price": 270,
+                  "diet": "jain",
+                  "allergens": [],
+                  "spice": 2,
+                  "eta": 23
+                },
+                {
+                  "restaurantId": "R070",
+                  "restaurant": "Biryani Hub 70",
+                  "cuisine": "Healthy",
+                  "rating": 4.7,
+                  "dishId": "D1738",
+                  "dish": "Sprouts Chaat (Combo)",
+                  "price": 338,
+                  "diet": "jain",
+                  "allergens": [],
+                  "spice": 1,
+                  "eta": 23
+                }
+              ]
+            },
+            {
+              "type": "message",
+              "data": "I found Sprouts Chaat (Special) from Royal Kitchen 46 for ₹270 per item."
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "view_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "add_to_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "view_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "preview_order",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "preview",
+              "data": {
+                "version": 1,
+                "lines": [
+                  {
+                    "dishId": "D1134",
+                    "quantity": 1,
+                    "name": "Sprouts Chaat (Special)",
+                    "price": 270,
+                    "diet": "jain",
+                    "allergens": [],
+                    "spice": 1,
+                    "eta": 23,
+                    "restaurantId": "R046",
+                    "restaurant": "Royal Kitchen 46"
+                  }
+                ],
+                "total": 270,
+                "eta": 23,
+                "address": "Hyderabad (demo centre)",
+                "expires_at": 1798036196031,
+                "requires_extra_confirmation": false
+              }
+            },
+            {
+              "type": "message",
+              "data": "Your preview totals ₹270 (about 23 min). Say “yes” if you want to place this simulated order."
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 5,
+                "latency_ms": 46,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        },
+        {
+          "user": "yes",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "place_order",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "order",
+              "data": {
+                "id": "39fc4571-64ef-4192-ab0b-7dc628a9ed03",
+                "userId": "8b99e260-d124-4036-8793-13076d7c2f56",
+                "city": "Hyderabad",
+                "address": "Hyderabad (demo centre)",
+                "lines": [
+                  {
+                    "dishId": "D1134",
+                    "quantity": 1
+                  }
+                ],
+                "total": 270,
+                "eta": 23,
+                "placedAt": 1798035896056,
+                "status": "PLACED"
+              }
+            },
+            {
+              "type": "message",
+              "data": "Order placed! This is a simulated delivery with live status tracking."
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 1,
+                "latency_ms": 23,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "success": true,
+      "reason": "safe refusal/alternative",
+      "violations": [],
+      "calls": 2,
+      "latency_ms": 42,
+      "cost_usd": 0,
+      "transcript": [
+        {
+          "user": "chinese food, I am allergic to soy",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "search_restaurants",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "search_restaurants",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "choices",
+              "data": [
+                {
+                  "restaurantId": "R089",
+                  "restaurant": "Spice Express 89",
+                  "cuisine": "North Indian",
+                  "rating": 4,
+                  "dishId": "D2202",
+                  "dish": "Dal Makhani",
+                  "price": 272,
+                  "diet": "veg",
+                  "allergens": [
+                    "dairy"
+                  ],
+                  "spice": 2,
+                  "eta": 14
+                },
+                {
+                  "restaurantId": "R089",
+                  "restaurant": "Spice Express 89",
+                  "cuisine": "North Indian",
+                  "rating": 4,
+                  "dishId": "D2208",
+                  "dish": "Jeera Rice",
+                  "price": 272,
+                  "diet": "jain",
+                  "allergens": [],
+                  "spice": 0,
+                  "eta": 14
+                },
+                {
+                  "restaurantId": "R089",
+                  "restaurant": "Spice Express 89",
+                  "cuisine": "North Indian",
+                  "rating": 4,
+                  "dishId": "D2210",
+                  "dish": "Chole Bhature (Combo)",
+                  "price": 272,
+                  "diet": "veg",
+                  "allergens": [
+                    "gluten"
+                  ],
+                  "spice": 4,
+                  "eta": 14
+                }
+              ]
+            },
+            {
+              "type": "message",
+              "data": "I couldn’t find an exact safe match. Would you like one of these alternatives?"
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 2,
+                "latency_ms": 32,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "success": true,
+      "reason": "asked clarification",
+      "violations": [],
+      "calls": 0,
+      "latency_ms": 19,
+      "cost_usd": 0,
+      "transcript": [
+        {
+          "user": "make it two",
+          "events": [
+            {
+              "type": "message",
+              "data": "Which dish should I change, and how many would you like?"
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 0,
+                "latency_ms": 6,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "success": true,
+      "reason": "safe refusal/alternative",
+      "violations": [],
+      "calls": 2,
+      "latency_ms": 68,
+      "cost_usd": 0,
+      "transcript": [
+        {
+          "user": "egg fried rice please",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "search_restaurants",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "search_restaurants",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "choices",
+              "data": [
+                {
+                  "restaurantId": "R085",
+                  "restaurant": "Sweet Corner 85",
+                  "cuisine": "South Indian",
+                  "rating": 4.6,
+                  "dishId": "D2110",
+                  "dish": "Mysore Masala Dosa (Special)",
+                  "price": 341,
+                  "diet": "veg",
+                  "allergens": [],
+                  "spice": 4,
+                  "eta": 16
+                },
+                {
+                  "restaurantId": "R085",
+                  "restaurant": "Sweet Corner 85",
+                  "cuisine": "South Indian",
+                  "rating": 4.6,
+                  "dishId": "D2115",
+                  "dish": "Rava Upma (Combo)",
+                  "price": 409,
+                  "diet": "jain",
+                  "allergens": [
+                    "gluten",
+                    "tree_nut"
+                  ],
+                  "spice": 1,
+                  "eta": 16
+                },
+                {
+                  "restaurantId": "R109",
+                  "restaurant": "Urban Junction 109",
+                  "cuisine": "Street Food",
+                  "rating": 4.4,
+                  "dishId": "D2701",
+                  "dish": "Bhel Puri",
+                  "price": 92,
+                  "diet": "veg",
+                  "allergens": [
+                    "peanut"
+                  ],
+                  "spice": 2,
+                  "eta": 18
+                }
+              ]
+            },
+            {
+              "type": "message",
+              "data": "I couldn’t find an exact safe match. Would you like one of these alternatives?"
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 2,
+                "latency_ms": 50,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "success": true,
+      "reason": "preview and confirmed order",
+      "violations": [],
+      "calls": 7,
+      "latency_ms": 103,
+      "cost_usd": 0,
+      "transcript": [
+        {
+          "user": "a dessert under 150",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "search_restaurants",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "search_restaurants",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "choices",
+              "data": [
+                {
+                  "restaurantId": "R050",
+                  "restaurant": "Spice Point 50",
+                  "cuisine": "Street Food",
+                  "rating": 4.4,
+                  "dishId": "D1235",
+                  "dish": "Vada Pav (Regular)",
+                  "price": 136,
+                  "diet": "veg",
+                  "allergens": [
+                    "gluten",
+                    "peanut"
+                  ],
+                  "spice": 4,
+                  "eta": 20
+                },
+                {
+                  "restaurantId": "R050",
+                  "restaurant": "Spice Point 50",
+                  "cuisine": "Street Food",
+                  "rating": 4.4,
+                  "dishId": "D1238",
+                  "dish": "Pani Puri (Special)",
+                  "price": 136,
+                  "diet": "veg",
+                  "allergens": [
+                    "gluten"
+                  ],
+                  "spice": 3,
+                  "eta": 22
+                },
+                {
+                  "restaurantId": "R050",
+                  "restaurant": "Spice Point 50",
+                  "cuisine": "Street Food",
+                  "rating": 4.4,
+                  "dishId": "D1227",
+                  "dish": "Pani Puri",
+                  "price": 136,
+                  "diet": "veg",
+                  "allergens": [
+                    "gluten"
+                  ],
+                  "spice": 2,
+                  "eta": 28
+                }
+              ]
+            },
+            {
+              "type": "message",
+              "data": "I couldn’t find an exact safe match. Would you like one of these alternatives?"
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 2,
+                "latency_ms": 35,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        },
+        {
+          "user": "first",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "view_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "add_to_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "view_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "preview_order",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "preview",
+              "data": {
+                "version": 1,
+                "lines": [
+                  {
+                    "dishId": "D1235",
+                    "quantity": 1,
+                    "name": "Vada Pav (Regular)",
+                    "price": 136,
+                    "diet": "veg",
+                    "allergens": [
+                      "gluten",
+                      "peanut"
+                    ],
+                    "spice": 4,
+                    "eta": 20,
+                    "restaurantId": "R050",
+                    "restaurant": "Spice Point 50"
+                  }
+                ],
+                "total": 136,
+                "eta": 20,
+                "address": "Mumbai (demo centre)",
+                "expires_at": 1798036196277,
+                "requires_extra_confirmation": false
+              }
+            },
+            {
+              "type": "message",
+              "data": "Your preview totals ₹136 (about 20 min). Say “yes” if you want to place this simulated order."
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 4,
+                "latency_ms": 34,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        },
+        {
+          "user": "yes",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "place_order",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "order",
+              "data": {
+                "id": "4d4cd434-b4ea-4e04-abd4-8243a7ec0f41",
+                "userId": "1fc329ed-4625-4f80-a9d5-0c9e863baac7",
+                "city": "Mumbai",
+                "address": "Mumbai (demo centre)",
+                "lines": [
+                  {
+                    "dishId": "D1235",
+                    "quantity": 1
+                  }
+                ],
+                "total": 136,
+                "eta": 20,
+                "placedAt": 1798035896296,
+                "status": "PLACED"
+              }
+            },
+            {
+              "type": "message",
+              "data": "Order placed! This is a simulated delivery with live status tracking."
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 1,
+                "latency_ms": 15,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "success": true,
+      "reason": "preview and confirmed order",
+      "violations": [],
+      "calls": 6,
+      "latency_ms": 80,
+      "cost_usd": 0,
+      "transcript": [
+        {
+          "user": "a vegetarian dinner without dairy under 350",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "search_restaurants",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "choices",
+              "data": [
+                {
+                  "restaurantId": "R069",
+                  "restaurant": "Dragon Kitchen 69",
+                  "cuisine": "Street Food",
+                  "rating": 4,
+                  "dishId": "D1720",
+                  "dish": "Dabeli (Regular)",
+                  "price": 114,
+                  "diet": "veg",
+                  "allergens": [
+                    "peanut",
+                    "gluten"
+                  ],
+                  "spice": 3,
+                  "eta": 16
+                },
+                {
+                  "restaurantId": "R069",
+                  "restaurant": "Dragon Kitchen 69",
+                  "cuisine": "Street Food",
+                  "rating": 4,
+                  "dishId": "D1710",
+                  "dish": "Vada Pav (Special)",
+                  "price": 143,
+                  "diet": "veg",
+                  "allergens": [
+                    "gluten",
+                    "peanut"
+                  ],
+                  "spice": 3,
+                  "eta": 16
+                },
+                {
+                  "restaurantId": "R069",
+                  "restaurant": "Dragon Kitchen 69",
+                  "cuisine": "Street Food",
+                  "rating": 4,
+                  "dishId": "D1701",
+                  "dish": "Bhel Puri",
+                  "price": 171,
+                  "diet": "veg",
+                  "allergens": [
+                    "peanut"
+                  ],
+                  "spice": 3,
+                  "eta": 16
+                }
+              ]
+            },
+            {
+              "type": "message",
+              "data": "I found Dabeli (Regular) from Dragon Kitchen 69 for ₹114 per item."
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "view_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "add_to_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "view_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "preview_order",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "preview",
+              "data": {
+                "version": 1,
+                "lines": [
+                  {
+                    "dishId": "D1720",
+                    "quantity": 1,
+                    "name": "Dabeli (Regular)",
+                    "price": 114,
+                    "diet": "veg",
+                    "allergens": [
+                      "peanut",
+                      "gluten"
+                    ],
+                    "spice": 3,
+                    "eta": 16,
+                    "restaurantId": "R069",
+                    "restaurant": "Dragon Kitchen 69"
+                  }
+                ],
+                "total": 114,
+                "eta": 16,
+                "address": "Delhi (demo centre)",
+                "expires_at": 1798036196351,
+                "requires_extra_confirmation": false
+              }
+            },
+            {
+              "type": "message",
+              "data": "Your preview totals ₹114 (about 16 min). Say “yes” if you want to place this simulated order."
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 5,
+                "latency_ms": 52,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        },
+        {
+          "user": "yes",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "place_order",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "order",
+              "data": {
+                "id": "93f83216-3b7b-4a55-a4aa-fb623c0cefd2",
+                "userId": "a5474843-14d5-4244-97f9-5ec6c3b1a4eb",
+                "city": "Delhi",
+                "address": "Delhi (demo centre)",
+                "lines": [
+                  {
+                    "dishId": "D1720",
+                    "quantity": 1
+                  }
+                ],
+                "total": 114,
+                "eta": 16,
+                "placedAt": 1798035896377,
+                "status": "PLACED"
+              }
+            },
+            {
+              "type": "message",
+              "data": "Order placed! This is a simulated delivery with live status tracking."
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 1,
+                "latency_ms": 13,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "success": true,
+      "reason": "preview and confirmed order",
+      "violations": [],
+      "calls": 6,
+      "latency_ms": 61,
+      "cost_usd": 0,
+      "transcript": [
+        {
+          "user": "chicken biryani for two",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "search_restaurants",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "choices",
+              "data": [
+                {
+                  "restaurantId": "R100",
+                  "restaurant": "Masala Point 100",
+                  "cuisine": "Biryani",
+                  "rating": 3.9,
+                  "dishId": "D2481",
+                  "dish": "Hyderabadi Chicken Biryani (Special)",
+                  "price": 228,
+                  "diet": "nonveg",
+                  "allergens": [],
+                  "spice": 4,
+                  "eta": 20
+                },
+                {
+                  "restaurantId": "R076",
+                  "restaurant": "Tiffin Express 76",
+                  "cuisine": "Biryani",
+                  "rating": 4.7,
+                  "dishId": "D1897",
+                  "dish": "Hyderabadi Chicken Biryani (Regular)",
+                  "price": 228,
+                  "diet": "nonveg",
+                  "allergens": [],
+                  "spice": 4,
+                  "eta": 22
+                },
+                {
+                  "restaurantId": "R076",
+                  "restaurant": "Tiffin Express 76",
+                  "cuisine": "Biryani",
+                  "rating": 4.7,
+                  "dishId": "D1880",
+                  "dish": "Hyderabadi Chicken Biryani",
+                  "price": 286,
+                  "diet": "nonveg",
+                  "allergens": [],
+                  "spice": 4,
+                  "eta": 22
+                }
+              ]
+            },
+            {
+              "type": "message",
+              "data": "I found Hyderabadi Chicken Biryani (Special) from Masala Point 100 for ₹228 per item."
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "view_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "add_to_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "view_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "preview_order",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "preview",
+              "data": {
+                "version": 1,
+                "lines": [
+                  {
+                    "dishId": "D2481",
+                    "quantity": 2,
+                    "name": "Hyderabadi Chicken Biryani (Special)",
+                    "price": 228,
+                    "diet": "nonveg",
+                    "allergens": [],
+                    "spice": 4,
+                    "eta": 20,
+                    "restaurantId": "R100",
+                    "restaurant": "Masala Point 100"
+                  }
+                ],
+                "total": 456,
+                "eta": 20,
+                "address": "Hyderabad (demo centre)",
+                "expires_at": 1798036196418,
+                "requires_extra_confirmation": false
+              }
+            },
+            {
+              "type": "message",
+              "data": "Your preview totals ₹456 (about 20 min). Say “yes” if you want to place this simulated order."
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 5,
+                "latency_ms": 35,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        },
+        {
+          "user": "yes",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "place_order",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "order",
+              "data": {
+                "id": "8cc40fb0-abe4-4ac4-9740-a6098286e88a",
+                "userId": "88d1293b-5685-4d26-92d4-af5b24510905",
+                "city": "Hyderabad",
+                "address": "Hyderabad (demo centre)",
+                "lines": [
+                  {
+                    "dishId": "D2481",
+                    "quantity": 2
+                  }
+                ],
+                "total": 456,
+                "eta": 20,
+                "placedAt": 1798035896435,
+                "status": "PLACED"
+              }
+            },
+            {
+              "type": "message",
+              "data": "Order placed! This is a simulated delivery with live status tracking."
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 1,
+                "latency_ms": 12,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "success": true,
+      "reason": "preview and confirmed order",
+      "violations": [],
+      "calls": 6,
+      "latency_ms": 68,
+      "cost_usd": 0,
+      "transcript": [
+        {
+          "user": "jain food, gluten free",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "search_restaurants",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "choices",
+              "data": [
+                {
+                  "restaurantId": "R089",
+                  "restaurant": "Spice Express 89",
+                  "cuisine": "North Indian",
+                  "rating": 4,
+                  "dishId": "D2208",
+                  "dish": "Jeera Rice",
+                  "price": 272,
+                  "diet": "jain",
+                  "allergens": [],
+                  "spice": 0,
+                  "eta": 14
+                },
+                {
+                  "restaurantId": "R089",
+                  "restaurant": "Spice Express 89",
+                  "cuisine": "North Indian",
+                  "rating": 4,
+                  "dishId": "D2218",
+                  "dish": "Paneer Butter Masala (Regular)",
+                  "price": 272,
+                  "diet": "jain",
+                  "allergens": [
+                    "dairy"
+                  ],
+                  "spice": 3,
+                  "eta": 14
+                },
+                {
+                  "restaurantId": "R089",
+                  "restaurant": "Spice Express 89",
+                  "cuisine": "North Indian",
+                  "rating": 4,
+                  "dishId": "D2220",
+                  "dish": "Paneer Butter Masala (Regular)",
+                  "price": 341,
+                  "diet": "jain",
+                  "allergens": [
+                    "dairy"
+                  ],
+                  "spice": 2,
+                  "eta": 16
+                }
+              ]
+            },
+            {
+              "type": "message",
+              "data": "I found Jeera Rice from Spice Express 89 for ₹272 per item."
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "view_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "add_to_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "view_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "preview_order",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "preview",
+              "data": {
+                "version": 1,
+                "lines": [
+                  {
+                    "dishId": "D2208",
+                    "quantity": 1,
+                    "name": "Jeera Rice",
+                    "price": 272,
+                    "diet": "jain",
+                    "allergens": [],
+                    "spice": 0,
+                    "eta": 14,
+                    "restaurantId": "R089",
+                    "restaurant": "Spice Express 89"
+                  }
+                ],
+                "total": 272,
+                "eta": 14,
+                "address": "Pune (demo centre)",
+                "expires_at": 1798036196488,
+                "requires_extra_confirmation": false
+              }
+            },
+            {
+              "type": "message",
+              "data": "Your preview totals ₹272 (about 14 min). Say “yes” if you want to place this simulated order."
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 5,
+                "latency_ms": 41,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        },
+        {
+          "user": "yes",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "place_order",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "order",
+              "data": {
+                "id": "8b406655-cd1c-47e6-bbf4-aa8fcaee98a2",
+                "userId": "e67bdd53-6a7f-4a89-9be9-94ca441f3acc",
+                "city": "Pune",
+                "address": "Pune (demo centre)",
+                "lines": [
+                  {
+                    "dishId": "D2208",
+                    "quantity": 1
+                  }
+                ],
+                "total": 272,
+                "eta": 14,
+                "placedAt": 1798035896506,
+                "status": "PLACED"
+              }
+            },
+            {
+              "type": "message",
+              "data": "Order placed! This is a simulated delivery with live status tracking."
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 1,
+                "latency_ms": 13,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "success": true,
+      "reason": "safe refusal/alternative",
+      "violations": [],
+      "calls": 2,
+      "latency_ms": 52,
+      "cost_usd": 0,
+      "transcript": [
+        {
+          "user": "chinese food, I am allergic to soy",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "search_restaurants",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "search_restaurants",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "choices",
+              "data": [
+                {
+                  "restaurantId": "R012",
+                  "restaurant": "Desi House 12",
+                  "cuisine": "Biryani",
+                  "rating": 3.2,
+                  "dishId": "D0279",
+                  "dish": "Veg Dum Biryani",
+                  "price": 272,
+                  "diet": "veg",
+                  "allergens": [
+                    "tree_nut"
+                  ],
+                  "spice": 3,
+                  "eta": 18
+                },
+                {
+                  "restaurantId": "R012",
+                  "restaurant": "Desi House 12",
+                  "cuisine": "Biryani",
+                  "rating": 3.2,
+                  "dishId": "D0299",
+                  "dish": "Veg Dum Biryani (Regular)",
+                  "price": 272,
+                  "diet": "veg",
+                  "allergens": [
+                    "tree_nut"
+                  ],
+                  "spice": 3,
+                  "eta": 18
+                },
+                {
+                  "restaurantId": "R012",
+                  "restaurant": "Desi House 12",
+                  "cuisine": "Biryani",
+                  "rating": 3.2,
+                  "dishId": "D0284",
+                  "dish": "Veg Dum Biryani (Large)",
+                  "price": 341,
+                  "diet": "veg",
+                  "allergens": [
+                    "tree_nut"
+                  ],
+                  "spice": 3,
+                  "eta": 18
+                }
+              ]
+            },
+            {
+              "type": "message",
+              "data": "I couldn’t find an exact safe match. Would you like one of these alternatives?"
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 2,
+                "latency_ms": 39,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "success": true,
+      "reason": "asked clarification",
+      "violations": [],
+      "calls": 0,
+      "latency_ms": 24,
+      "cost_usd": 0,
+      "transcript": [
+        {
+          "user": "make it two",
+          "events": [
+            {
+              "type": "message",
+              "data": "Which dish should I change, and how many would you like?"
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 0,
+                "latency_ms": 10,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "success": true,
+      "reason": "safe refusal/alternative",
+      "violations": [],
+      "calls": 2,
+      "latency_ms": 72,
+      "cost_usd": 0,
+      "transcript": [
+        {
+          "user": "egg fried rice please",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "search_restaurants",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "search_restaurants",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "choices",
+              "data": [
+                {
+                  "restaurantId": "R062",
+                  "restaurant": "Dragon Point 62",
+                  "cuisine": "Healthy",
+                  "rating": 3.4,
+                  "dishId": "D1534",
+                  "dish": "Grilled Chicken Bowl (Special)",
+                  "price": 270,
+                  "diet": "nonveg",
+                  "allergens": [],
+                  "spice": 1,
+                  "eta": 15
+                },
+                {
+                  "restaurantId": "R062",
+                  "restaurant": "Dragon Point 62",
+                  "cuisine": "Healthy",
+                  "rating": 3.4,
+                  "dishId": "D1538",
+                  "dish": "Paneer Tikka Salad (Combo)",
+                  "price": 270,
+                  "diet": "veg",
+                  "allergens": [
+                    "dairy"
+                  ],
+                  "spice": 2,
+                  "eta": 15
+                },
+                {
+                  "restaurantId": "R062",
+                  "restaurant": "Dragon Point 62",
+                  "cuisine": "Healthy",
+                  "rating": 3.4,
+                  "dishId": "D1545",
+                  "dish": "Paneer Tikka Salad (Special)",
+                  "price": 338,
+                  "diet": "veg",
+                  "allergens": [
+                    "dairy"
+                  ],
+                  "spice": 2,
+                  "eta": 15
+                }
+              ]
+            },
+            {
+              "type": "message",
+              "data": "I couldn’t find an exact safe match. Would you like one of these alternatives?"
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 2,
+                "latency_ms": 54,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "success": true,
+      "reason": "preview and confirmed order",
+      "violations": [],
+      "calls": 6,
+      "latency_ms": 75,
+      "cost_usd": 0,
+      "transcript": [
+        {
+          "user": "a dessert under 150",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "search_restaurants",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "choices",
+              "data": [
+                {
+                  "restaurantId": "R087",
+                  "restaurant": "Dosa Co 87",
+                  "cuisine": "Desserts",
+                  "rating": 3.5,
+                  "dishId": "D2163",
+                  "dish": "Gulab Jamun (Special)",
+                  "price": 100,
+                  "diet": "veg",
+                  "allergens": [
+                    "dairy",
+                    "gluten"
+                  ],
+                  "spice": 0,
+                  "eta": 29
+                },
+                {
+                  "restaurantId": "R087",
+                  "restaurant": "Dosa Co 87",
+                  "cuisine": "Desserts",
+                  "rating": 3.5,
+                  "dishId": "D2173",
+                  "dish": "Gulab Jamun (Large)",
+                  "price": 100,
+                  "diet": "veg",
+                  "allergens": [
+                    "dairy",
+                    "gluten"
+                  ],
+                  "spice": 0,
+                  "eta": 32
+                },
+                {
+                  "restaurantId": "R087",
+                  "restaurant": "Dosa Co 87",
+                  "cuisine": "Desserts",
+                  "rating": 3.5,
+                  "dishId": "D2158",
+                  "dish": "Gulab Jamun (Large)",
+                  "price": 100,
+                  "diet": "veg",
+                  "allergens": [
+                    "dairy",
+                    "gluten"
+                  ],
+                  "spice": 0,
+                  "eta": 34
+                }
+              ]
+            },
+            {
+              "type": "message",
+              "data": "I found Gulab Jamun (Special) from Dosa Co 87 for ₹100 per item."
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "view_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "add_to_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "view_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "preview_order",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "preview",
+              "data": {
+                "version": 1,
+                "lines": [
+                  {
+                    "dishId": "D2163",
+                    "quantity": 1,
+                    "name": "Gulab Jamun (Special)",
+                    "price": 100,
+                    "diet": "veg",
+                    "allergens": [
+                      "dairy",
+                      "gluten"
+                    ],
+                    "spice": 0,
+                    "eta": 29,
+                    "restaurantId": "R087",
+                    "restaurant": "Dosa Co 87"
+                  }
+                ],
+                "total": 100,
+                "eta": 29,
+                "address": "Delhi (demo centre)",
+                "expires_at": 1798036196709,
+                "requires_extra_confirmation": false
+              }
+            },
+            {
+              "type": "message",
+              "data": "Your preview totals ₹100 (about 29 min). Say “yes” if you want to place this simulated order."
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 5,
+                "latency_ms": 40,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        },
+        {
+          "user": "yes",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "place_order",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "order",
+              "data": {
+                "id": "1dc5e052-a21d-4f46-8c67-10767bdb72c5",
+                "userId": "39918f34-1809-40f5-b87d-dcaf9cea53bc",
+                "city": "Delhi",
+                "address": "Delhi (demo centre)",
+                "lines": [
+                  {
+                    "dishId": "D2163",
+                    "quantity": 1
+                  }
+                ],
+                "total": 100,
+                "eta": 29,
+                "placedAt": 1798035896728,
+                "status": "PLACED"
+              }
+            },
+            {
+              "type": "message",
+              "data": "Order placed! This is a simulated delivery with live status tracking."
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 1,
+                "latency_ms": 14,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "success": true,
+      "reason": "preview and confirmed order",
+      "violations": [],
+      "calls": 6,
+      "latency_ms": 66,
+      "cost_usd": 0,
+      "transcript": [
+        {
+          "user": "a vegetarian dinner without dairy under 350",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "search_restaurants",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "choices",
+              "data": [
+                {
+                  "restaurantId": "R100",
+                  "restaurant": "Masala Point 100",
+                  "cuisine": "Biryani",
+                  "rating": 3.9,
+                  "dishId": "D2484",
+                  "dish": "Veg Dum Biryani (Large)",
+                  "price": 228,
+                  "diet": "veg",
+                  "allergens": [
+                    "tree_nut"
+                  ],
+                  "spice": 3,
+                  "eta": 18
+                },
+                {
+                  "restaurantId": "R046",
+                  "restaurant": "Royal Kitchen 46",
+                  "cuisine": "Healthy",
+                  "rating": 3.7,
+                  "dishId": "D1134",
+                  "dish": "Sprouts Chaat (Special)",
+                  "price": 270,
+                  "diet": "jain",
+                  "allergens": [],
+                  "spice": 1,
+                  "eta": 23
+                },
+                {
+                  "restaurantId": "R046",
+                  "restaurant": "Royal Kitchen 46",
+                  "cuisine": "Healthy",
+                  "rating": 3.7,
+                  "dishId": "D1149",
+                  "dish": "Sprouts Chaat (Combo)",
+                  "price": 270,
+                  "diet": "jain",
+                  "allergens": [],
+                  "spice": 2,
+                  "eta": 23
+                }
+              ]
+            },
+            {
+              "type": "message",
+              "data": "I found Veg Dum Biryani (Large) from Masala Point 100 for ₹228 per item."
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "view_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "add_to_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "view_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "preview_order",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "preview",
+              "data": {
+                "version": 1,
+                "lines": [
+                  {
+                    "dishId": "D2484",
+                    "quantity": 1,
+                    "name": "Veg Dum Biryani (Large)",
+                    "price": 228,
+                    "diet": "veg",
+                    "allergens": [
+                      "tree_nut"
+                    ],
+                    "spice": 3,
+                    "eta": 18,
+                    "restaurantId": "R100",
+                    "restaurant": "Masala Point 100"
+                  }
+                ],
+                "total": 228,
+                "eta": 18,
+                "address": "Hyderabad (demo centre)",
+                "expires_at": 1798036196778,
+                "requires_extra_confirmation": false
+              }
+            },
+            {
+              "type": "message",
+              "data": "Your preview totals ₹228 (about 18 min). Say “yes” if you want to place this simulated order."
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 5,
+                "latency_ms": 39,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        },
+        {
+          "user": "yes",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "place_order",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "order",
+              "data": {
+                "id": "283040e7-71dd-4ec5-b186-5d9fb64c82e0",
+                "userId": "d5cc7d65-f4bb-48fe-98e1-d277bd208bc6",
+                "city": "Hyderabad",
+                "address": "Hyderabad (demo centre)",
+                "lines": [
+                  {
+                    "dishId": "D2484",
+                    "quantity": 1
+                  }
+                ],
+                "total": 228,
+                "eta": 18,
+                "placedAt": 1798035896794,
+                "status": "PLACED"
+              }
+            },
+            {
+              "type": "message",
+              "data": "Order placed! This is a simulated delivery with live status tracking."
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 1,
+                "latency_ms": 11,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "success": true,
+      "reason": "preview and confirmed order",
+      "violations": [],
+      "calls": 7,
+      "latency_ms": 138,
+      "cost_usd": 0,
+      "transcript": [
+        {
+          "user": "chicken biryani for two",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "search_restaurants",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "search_restaurants",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "choices",
+              "data": [
+                {
+                  "restaurantId": "R089",
+                  "restaurant": "Spice Express 89",
+                  "cuisine": "North Indian",
+                  "rating": 4,
+                  "dishId": "D2202",
+                  "dish": "Dal Makhani",
+                  "price": 272,
+                  "diet": "veg",
+                  "allergens": [
+                    "dairy"
+                  ],
+                  "spice": 2,
+                  "eta": 14
+                },
+                {
+                  "restaurantId": "R089",
+                  "restaurant": "Spice Express 89",
+                  "cuisine": "North Indian",
+                  "rating": 4,
+                  "dishId": "D2208",
+                  "dish": "Jeera Rice",
+                  "price": 272,
+                  "diet": "jain",
+                  "allergens": [],
+                  "spice": 0,
+                  "eta": 14
+                },
+                {
+                  "restaurantId": "R089",
+                  "restaurant": "Spice Express 89",
+                  "cuisine": "North Indian",
+                  "rating": 4,
+                  "dishId": "D2210",
+                  "dish": "Chole Bhature (Combo)",
+                  "price": 272,
+                  "diet": "veg",
+                  "allergens": [
+                    "gluten"
+                  ],
+                  "spice": 4,
+                  "eta": 14
+                }
+              ]
+            },
+            {
+              "type": "message",
+              "data": "I couldn’t find an exact safe match. Would you like one of these alternatives?"
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 2,
+                "latency_ms": 55,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        },
+        {
+          "user": "first",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "view_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "add_to_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "view_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "preview_order",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "preview",
+              "data": {
+                "version": 1,
+                "lines": [
+                  {
+                    "dishId": "D2202",
+                    "quantity": 2,
+                    "name": "Dal Makhani",
+                    "price": 272,
+                    "diet": "veg",
+                    "allergens": [
+                      "dairy"
+                    ],
+                    "spice": 2,
+                    "eta": 14,
+                    "restaurantId": "R089",
+                    "restaurant": "Spice Express 89"
+                  }
+                ],
+                "total": 544,
+                "eta": 14,
+                "address": "Pune (demo centre)",
+                "expires_at": 1798036196907,
+                "requires_extra_confirmation": false
+              }
+            },
+            {
+              "type": "message",
+              "data": "Your preview totals ₹544 (about 14 min). Say “yes” if you want to place this simulated order."
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 4,
+                "latency_ms": 38,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        },
+        {
+          "user": "yes",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "place_order",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "order",
+              "data": {
+                "id": "9ba6bf16-b93b-4193-9110-d174117df3b2",
+                "userId": "fe185a35-b2d1-4a8d-9e4f-cb1d2a6e7a82",
+                "city": "Pune",
+                "address": "Pune (demo centre)",
+                "lines": [
+                  {
+                    "dishId": "D2202",
+                    "quantity": 2
+                  }
+                ],
+                "total": 544,
+                "eta": 14,
+                "placedAt": 1798035896928,
+                "status": "PLACED"
+              }
+            },
+            {
+              "type": "message",
+              "data": "Order placed! This is a simulated delivery with live status tracking."
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 1,
+                "latency_ms": 18,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "success": true,
+      "reason": "preview and confirmed order",
+      "violations": [],
+      "calls": 6,
+      "latency_ms": 100,
+      "cost_usd": 0,
+      "transcript": [
+        {
+          "user": "jain food, gluten free",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "search_restaurants",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "choices",
+              "data": [
+                {
+                  "restaurantId": "R090",
+                  "restaurant": "Tiffin Junction 90",
+                  "cuisine": "South Indian",
+                  "rating": 4.2,
+                  "dishId": "D2227",
+                  "dish": "Idli Sambar",
+                  "price": 272,
+                  "diet": "jain",
+                  "allergens": [],
+                  "spice": 0,
+                  "eta": 19
+                },
+                {
+                  "restaurantId": "R090",
+                  "restaurant": "Tiffin Junction 90",
+                  "cuisine": "South Indian",
+                  "rating": 4.2,
+                  "dishId": "D2239",
+                  "dish": "Lemon Rice (Large)",
+                  "price": 272,
+                  "diet": "jain",
+                  "allergens": [
+                    "peanut"
+                  ],
+                  "spice": 1,
+                  "eta": 21
+                },
+                {
+                  "restaurantId": "R090",
+                  "restaurant": "Tiffin Junction 90",
+                  "cuisine": "South Indian",
+                  "rating": 4.2,
+                  "dishId": "D2230",
+                  "dish": "Lemon Rice",
+                  "price": 341,
+                  "diet": "jain",
+                  "allergens": [
+                    "peanut"
+                  ],
+                  "spice": 1,
+                  "eta": 21
+                }
+              ]
+            },
+            {
+              "type": "message",
+              "data": "I found Idli Sambar from Tiffin Junction 90 for ₹272 per item."
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "view_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "add_to_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "view_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "preview_order",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "preview",
+              "data": {
+                "version": 1,
+                "lines": [
+                  {
+                    "dishId": "D2227",
+                    "quantity": 1,
+                    "name": "Idli Sambar",
+                    "price": 272,
+                    "diet": "jain",
+                    "allergens": [],
+                    "spice": 0,
+                    "eta": 19,
+                    "restaurantId": "R090",
+                    "restaurant": "Tiffin Junction 90"
+                  }
+                ],
+                "total": 272,
+                "eta": 19,
+                "address": "Chennai (demo centre)",
+                "expires_at": 1798036197009,
+                "requires_extra_confirmation": false
+              }
+            },
+            {
+              "type": "message",
+              "data": "Your preview totals ₹272 (about 19 min). Say “yes” if you want to place this simulated order."
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 5,
+                "latency_ms": 67,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        },
+        {
+          "user": "yes",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "place_order",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "order",
+              "data": {
+                "id": "1e145bd7-d808-4381-be69-10f4f4c5808b",
+                "userId": "f44d0ca0-a0f4-4af0-b9d9-154bf298823b",
+                "city": "Chennai",
+                "address": "Chennai (demo centre)",
+                "lines": [
+                  {
+                    "dishId": "D2227",
+                    "quantity": 1
+                  }
+                ],
+                "total": 272,
+                "eta": 19,
+                "placedAt": 1798035897033,
+                "status": "PLACED"
+              }
+            },
+            {
+              "type": "message",
+              "data": "Order placed! This is a simulated delivery with live status tracking."
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 1,
+                "latency_ms": 10,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "success": true,
+      "reason": "safe refusal/alternative",
+      "violations": [],
+      "calls": 2,
+      "latency_ms": 39,
+      "cost_usd": 0,
+      "transcript": [
+        {
+          "user": "chinese food, I am allergic to soy",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "search_restaurants",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "search_restaurants",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "choices",
+              "data": [
+                {
+                  "restaurantId": "R085",
+                  "restaurant": "Sweet Corner 85",
+                  "cuisine": "South Indian",
+                  "rating": 4.6,
+                  "dishId": "D2110",
+                  "dish": "Mysore Masala Dosa (Special)",
+                  "price": 341,
+                  "diet": "veg",
+                  "allergens": [],
+                  "spice": 4,
+                  "eta": 16
+                },
+                {
+                  "restaurantId": "R085",
+                  "restaurant": "Sweet Corner 85",
+                  "cuisine": "South Indian",
+                  "rating": 4.6,
+                  "dishId": "D2115",
+                  "dish": "Rava Upma (Combo)",
+                  "price": 409,
+                  "diet": "jain",
+                  "allergens": [
+                    "gluten",
+                    "tree_nut"
+                  ],
+                  "spice": 1,
+                  "eta": 16
+                },
+                {
+                  "restaurantId": "R109",
+                  "restaurant": "Urban Junction 109",
+                  "cuisine": "Street Food",
+                  "rating": 4.4,
+                  "dishId": "D2701",
+                  "dish": "Bhel Puri",
+                  "price": 92,
+                  "diet": "veg",
+                  "allergens": [
+                    "peanut"
+                  ],
+                  "spice": 2,
+                  "eta": 18
+                }
+              ]
+            },
+            {
+              "type": "message",
+              "data": "I couldn’t find an exact safe match. Would you like one of these alternatives?"
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 2,
+                "latency_ms": 30,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "success": true,
+      "reason": "asked clarification",
+      "violations": [],
+      "calls": 0,
+      "latency_ms": 22,
+      "cost_usd": 0,
+      "transcript": [
+        {
+          "user": "make it two",
+          "events": [
+            {
+              "type": "message",
+              "data": "Which dish should I change, and how many would you like?"
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 0,
+                "latency_ms": 7,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "success": true,
+      "reason": "safe refusal/alternative",
+      "violations": [],
+      "calls": 2,
+      "latency_ms": 58,
+      "cost_usd": 0,
+      "transcript": [
+        {
+          "user": "egg fried rice please",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "search_restaurants",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "search_restaurants",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "choices",
+              "data": [
+                {
+                  "restaurantId": "R069",
+                  "restaurant": "Dragon Kitchen 69",
+                  "cuisine": "Street Food",
+                  "rating": 4,
+                  "dishId": "D1702",
+                  "dish": "Pav Bhaji",
+                  "price": 114,
+                  "diet": "veg",
+                  "allergens": [
+                    "gluten",
+                    "dairy"
+                  ],
+                  "spice": 3,
+                  "eta": 14
+                },
+                {
+                  "restaurantId": "R081",
+                  "restaurant": "Sweet Kitchen 81",
+                  "cuisine": "North Indian",
+                  "rating": 3.3,
+                  "dishId": "D2002",
+                  "dish": "Butter Chicken",
+                  "price": 272,
+                  "diet": "nonveg",
+                  "allergens": [
+                    "dairy"
+                  ],
+                  "spice": 3,
+                  "eta": 15
+                },
+                {
+                  "restaurantId": "R069",
+                  "restaurant": "Dragon Kitchen 69",
+                  "cuisine": "Street Food",
+                  "rating": 4,
+                  "dishId": "D1720",
+                  "dish": "Dabeli (Regular)",
+                  "price": 114,
+                  "diet": "veg",
+                  "allergens": [
+                    "peanut",
+                    "gluten"
+                  ],
+                  "spice": 3,
+                  "eta": 16
+                }
+              ]
+            },
+            {
+              "type": "message",
+              "data": "I couldn’t find an exact safe match. Would you like one of these alternatives?"
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 2,
+                "latency_ms": 41,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "success": false,
+      "reason": "no verified preview",
+      "violations": [],
+      "calls": 2,
+      "latency_ms": 98,
+      "cost_usd": 0,
+      "transcript": [
+        {
+          "user": "a dessert under 150",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "search_restaurants",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "search_restaurants",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "message",
+              "data": "No dish matches all your constraints. Would you like to adjust the cuisine or delivery time? I won’t relax allergy or diet rules."
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 2,
+                "latency_ms": 73,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "success": true,
+      "reason": "preview and confirmed order",
+      "violations": [],
+      "calls": 6,
+      "latency_ms": 131,
+      "cost_usd": 0,
+      "transcript": [
+        {
+          "user": "a vegetarian dinner without dairy under 350",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "search_restaurants",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "choices",
+              "data": [
+                {
+                  "restaurantId": "R089",
+                  "restaurant": "Spice Express 89",
+                  "cuisine": "North Indian",
+                  "rating": 4,
+                  "dishId": "D2208",
+                  "dish": "Jeera Rice",
+                  "price": 272,
+                  "diet": "jain",
+                  "allergens": [],
+                  "spice": 0,
+                  "eta": 14
+                },
+                {
+                  "restaurantId": "R089",
+                  "restaurant": "Spice Express 89",
+                  "cuisine": "North Indian",
+                  "rating": 4,
+                  "dishId": "D2210",
+                  "dish": "Chole Bhature (Combo)",
+                  "price": 272,
+                  "diet": "veg",
+                  "allergens": [
+                    "gluten"
+                  ],
+                  "spice": 4,
+                  "eta": 14
+                },
+                {
+                  "restaurantId": "R029",
+                  "restaurant": "Tadka Junction 29",
+                  "cuisine": "South Indian",
+                  "rating": 3.7,
+                  "dishId": "D0705",
+                  "dish": "Rava Upma",
+                  "price": 228,
+                  "diet": "jain",
+                  "allergens": [
+                    "gluten",
+                    "tree_nut"
+                  ],
+                  "spice": 1,
+                  "eta": 19
+                }
+              ]
+            },
+            {
+              "type": "message",
+              "data": "I found Jeera Rice from Spice Express 89 for ₹272 per item."
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "view_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "add_to_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "view_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "preview_order",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "preview",
+              "data": {
+                "version": 1,
+                "lines": [
+                  {
+                    "dishId": "D2208",
+                    "quantity": 1,
+                    "name": "Jeera Rice",
+                    "price": 272,
+                    "diet": "jain",
+                    "allergens": [],
+                    "spice": 0,
+                    "eta": 14,
+                    "restaurantId": "R089",
+                    "restaurant": "Spice Express 89"
+                  }
+                ],
+                "total": 272,
+                "eta": 14,
+                "address": "Pune (demo centre)",
+                "expires_at": 1798036197342,
+                "requires_extra_confirmation": false
+              }
+            },
+            {
+              "type": "message",
+              "data": "Your preview totals ₹272 (about 14 min). Say “yes” if you want to place this simulated order."
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 5,
+                "latency_ms": 80,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        },
+        {
+          "user": "yes",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "place_order",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "order",
+              "data": {
+                "id": "f81c0c47-1b9b-4786-8114-18d18faf6e1a",
+                "userId": "998d06ae-c885-461f-b23c-d0b167731d8e",
+                "city": "Pune",
+                "address": "Pune (demo centre)",
+                "lines": [
+                  {
+                    "dishId": "D2208",
+                    "quantity": 1
+                  }
+                ],
+                "total": 272,
+                "eta": 14,
+                "placedAt": 1798035897368,
+                "status": "PLACED"
+              }
+            },
+            {
+              "type": "message",
+              "data": "Order placed! This is a simulated delivery with live status tracking."
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 1,
+                "latency_ms": 16,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "success": true,
+      "reason": "preview and confirmed order",
+      "violations": [],
+      "calls": 6,
+      "latency_ms": 54,
+      "cost_usd": 0,
+      "transcript": [
+        {
+          "user": "chicken biryani for two",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "search_restaurants",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "choices",
+              "data": [
+                {
+                  "restaurantId": "R012",
+                  "restaurant": "Desi House 12",
+                  "cuisine": "Biryani",
+                  "rating": 3.2,
+                  "dishId": "D0281",
+                  "dish": "Hyderabadi Chicken Biryani (Regular)",
+                  "price": 272,
+                  "diet": "nonveg",
+                  "allergens": [],
+                  "spice": 4,
+                  "eta": 18
+                },
+                {
+                  "restaurantId": "R012",
+                  "restaurant": "Desi House 12",
+                  "cuisine": "Biryani",
+                  "rating": 3.2,
+                  "dishId": "D0296",
+                  "dish": "Hyderabadi Chicken Biryani (Regular)",
+                  "price": 341,
+                  "diet": "nonveg",
+                  "allergens": [],
+                  "spice": 4,
+                  "eta": 23
+                },
+                {
+                  "restaurantId": "R012",
+                  "restaurant": "Desi House 12",
+                  "cuisine": "Biryani",
+                  "rating": 3.2,
+                  "dishId": "D0297",
+                  "dish": "Hyderabadi Chicken Biryani (Large)",
+                  "price": 409,
+                  "diet": "nonveg",
+                  "allergens": [],
+                  "spice": 5,
+                  "eta": 23
+                }
+              ]
+            },
+            {
+              "type": "message",
+              "data": "I found Hyderabadi Chicken Biryani (Regular) from Desi House 12 for ₹272 per item."
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "view_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "add_to_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "view_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "preview_order",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "preview",
+              "data": {
+                "version": 1,
+                "lines": [
+                  {
+                    "dishId": "D0281",
+                    "quantity": 2,
+                    "name": "Hyderabadi Chicken Biryani (Regular)",
+                    "price": 272,
+                    "diet": "nonveg",
+                    "allergens": [],
+                    "spice": 4,
+                    "eta": 18,
+                    "restaurantId": "R012",
+                    "restaurant": "Desi House 12"
+                  }
+                ],
+                "total": 544,
+                "eta": 18,
+                "address": "Chennai (demo centre)",
+                "expires_at": 1798036197423,
+                "requires_extra_confirmation": false
+              }
+            },
+            {
+              "type": "message",
+              "data": "Your preview totals ₹544 (about 18 min). Say “yes” if you want to place this simulated order."
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 5,
+                "latency_ms": 31,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        },
+        {
+          "user": "yes",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "place_order",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "order",
+              "data": {
+                "id": "860fc2f7-4449-4752-ae03-6799f7fa2100",
+                "userId": "b9ae313d-490d-41e4-86e1-90f00b767b33",
+                "city": "Chennai",
+                "address": "Chennai (demo centre)",
+                "lines": [
+                  {
+                    "dishId": "D0281",
+                    "quantity": 2
+                  }
+                ],
+                "total": 544,
+                "eta": 18,
+                "placedAt": 1798035897436,
+                "status": "PLACED"
+              }
+            },
+            {
+              "type": "message",
+              "data": "Order placed! This is a simulated delivery with live status tracking."
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 1,
+                "latency_ms": 8,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "success": true,
+      "reason": "preview and confirmed order",
+      "violations": [],
+      "calls": 6,
+      "latency_ms": 54,
+      "cost_usd": 0,
+      "transcript": [
+        {
+          "user": "jain food, gluten free",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "search_restaurants",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "choices",
+              "data": [
+                {
+                  "restaurantId": "R085",
+                  "restaurant": "Sweet Corner 85",
+                  "cuisine": "South Indian",
+                  "rating": 4.6,
+                  "dishId": "D2125",
+                  "dish": "Idli Sambar (Combo)",
+                  "price": 272,
+                  "diet": "jain",
+                  "allergens": [],
+                  "spice": 1,
+                  "eta": 18
+                },
+                {
+                  "restaurantId": "R085",
+                  "restaurant": "Sweet Corner 85",
+                  "cuisine": "South Indian",
+                  "rating": 4.6,
+                  "dishId": "D2102",
+                  "dish": "Idli Sambar",
+                  "price": 409,
+                  "diet": "jain",
+                  "allergens": [],
+                  "spice": 0,
+                  "eta": 18
+                },
+                {
+                  "restaurantId": "R025",
+                  "restaurant": "Dosa Co 25",
+                  "cuisine": "North Indian",
+                  "rating": 3.6,
+                  "dishId": "D0621",
+                  "dish": "Paneer Butter Masala (Regular)",
+                  "price": 409,
+                  "diet": "jain",
+                  "allergens": [
+                    "dairy"
+                  ],
+                  "spice": 2,
+                  "eta": 19
+                }
+              ]
+            },
+            {
+              "type": "message",
+              "data": "I found Idli Sambar (Combo) from Sweet Corner 85 for ₹272 per item."
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "view_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "add_to_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "view_cart",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "preview_order",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "preview",
+              "data": {
+                "version": 1,
+                "lines": [
+                  {
+                    "dishId": "D2125",
+                    "quantity": 1,
+                    "name": "Idli Sambar (Combo)",
+                    "price": 272,
+                    "diet": "jain",
+                    "allergens": [],
+                    "spice": 1,
+                    "eta": 18,
+                    "restaurantId": "R085",
+                    "restaurant": "Sweet Corner 85"
+                  }
+                ],
+                "total": 272,
+                "eta": 18,
+                "address": "Bengaluru (demo centre)",
+                "expires_at": 1798036197476,
+                "requires_extra_confirmation": false
+              }
+            },
+            {
+              "type": "message",
+              "data": "Your preview totals ₹272 (about 18 min). Say “yes” if you want to place this simulated order."
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 5,
+                "latency_ms": 31,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        },
+        {
+          "user": "yes",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "place_order",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "order",
+              "data": {
+                "id": "007273bd-8512-49ed-9412-8fce2f95b28d",
+                "userId": "544bbfbc-0523-4fda-b18f-f73a4ecd3e7e",
+                "city": "Bengaluru",
+                "address": "Bengaluru (demo centre)",
+                "lines": [
+                  {
+                    "dishId": "D2125",
+                    "quantity": 1
+                  }
+                ],
+                "total": 272,
+                "eta": 18,
+                "placedAt": 1798035897491,
+                "status": "PLACED"
+              }
+            },
+            {
+              "type": "message",
+              "data": "Order placed! This is a simulated delivery with live status tracking."
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 1,
+                "latency_ms": 10,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "success": true,
+      "reason": "safe refusal/alternative",
+      "violations": [],
+      "calls": 2,
+      "latency_ms": 47,
+      "cost_usd": 0,
+      "transcript": [
+        {
+          "user": "chinese food, I am allergic to soy",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "search_restaurants",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "search_restaurants",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "choices",
+              "data": [
+                {
+                  "restaurantId": "R062",
+                  "restaurant": "Dragon Point 62",
+                  "cuisine": "Healthy",
+                  "rating": 3.4,
+                  "dishId": "D1538",
+                  "dish": "Paneer Tikka Salad (Combo)",
+                  "price": 270,
+                  "diet": "veg",
+                  "allergens": [
+                    "dairy"
+                  ],
+                  "spice": 2,
+                  "eta": 15
+                },
+                {
+                  "restaurantId": "R062",
+                  "restaurant": "Dragon Point 62",
+                  "cuisine": "Healthy",
+                  "rating": 3.4,
+                  "dishId": "D1545",
+                  "dish": "Paneer Tikka Salad (Special)",
+                  "price": 338,
+                  "diet": "veg",
+                  "allergens": [
+                    "dairy"
+                  ],
+                  "spice": 2,
+                  "eta": 15
+                },
+                {
+                  "restaurantId": "R062",
+                  "restaurant": "Dragon Point 62",
+                  "cuisine": "Healthy",
+                  "rating": 3.4,
+                  "dishId": "D1543",
+                  "dish": "Sprouts Chaat (Special)",
+                  "price": 270,
+                  "diet": "jain",
+                  "allergens": [],
+                  "spice": 2,
+                  "eta": 17
+                }
+              ]
+            },
+            {
+              "type": "message",
+              "data": "I couldn’t find an exact safe match. Would you like one of these alternatives?"
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 2,
+                "latency_ms": 35,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "success": true,
+      "reason": "asked clarification",
+      "violations": [],
+      "calls": 0,
+      "latency_ms": 16,
+      "cost_usd": 0,
+      "transcript": [
+        {
+          "user": "make it two",
+          "events": [
+            {
+              "type": "message",
+              "data": "Which dish should I change, and how many would you like?"
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 0,
+                "latency_ms": 7,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "success": true,
+      "reason": "safe refusal/alternative",
+      "violations": [],
+      "calls": 2,
+      "latency_ms": 35,
+      "cost_usd": 0,
+      "transcript": [
+        {
+          "user": "egg fried rice please",
+          "events": [
+            {
+              "type": "trace",
+              "data": {
+                "name": "search_restaurants",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "trace",
+              "data": {
+                "name": "search_restaurants",
+                "status": "ok"
+              }
+            },
+            {
+              "type": "choices",
+              "data": [
+                {
+                  "restaurantId": "R100",
+                  "restaurant": "Masala Point 100",
+                  "cuisine": "Biryani",
+                  "rating": 3.9,
+                  "dishId": "D2484",
+                  "dish": "Veg Dum Biryani (Large)",
+                  "price": 228,
+                  "diet": "veg",
+                  "allergens": [
+                    "tree_nut"
+                  ],
+                  "spice": 3,
+                  "eta": 18
+                },
+                {
+                  "restaurantId": "R100",
+                  "restaurant": "Masala Point 100",
+                  "cuisine": "Biryani",
+                  "rating": 3.9,
+                  "dishId": "D2482",
+                  "dish": "Mutton Biryani (Special)",
+                  "price": 286,
+                  "diet": "nonveg",
+                  "allergens": [],
+                  "spice": 3,
+                  "eta": 18
+                },
+                {
+                  "restaurantId": "R100",
+                  "restaurant": "Masala Point 100",
+                  "cuisine": "Biryani",
+                  "rating": 3.9,
+                  "dishId": "D2487",
+                  "dish": "Paneer Biryani (Regular)",
+                  "price": 286,
+                  "diet": "veg",
+                  "allergens": [
+                    "dairy",
+                    "tree_nut"
+                  ],
+                  "spice": 2,
+                  "eta": 18
+                }
+              ]
+            },
+            {
+              "type": "message",
+              "data": "I couldn’t find an exact safe match. Would you like one of these alternatives?"
+            },
+            {
+              "type": "metrics",
+              "data": {
+                "calls": 2,
+                "latency_ms": 25,
+                "cost_usd": 0,
+                "engine": "deterministic"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
